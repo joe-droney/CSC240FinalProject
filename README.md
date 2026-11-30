@@ -21,7 +21,6 @@ To rerun the analysis, select your existing Python kernel and choose **Run All**
 
 Use `analysis.ipynb` as the current source of results. It includes classification, clustering, five research articles, probability diagnostics, error analysis, and the exploratory boosting benchmark.
 
-Pull the latest changes before editing. Coordinate notebook edits so one person works on it at a time, then commit and push finished changes before the next person starts.
 
 The scripts in `src/` and results in `outputs/` cover the earlier baseline analysis. The report and presentation notes are earlier drafts that do not yet include all notebook additions. The revised prospectus is in `output/pdf/`.
 
