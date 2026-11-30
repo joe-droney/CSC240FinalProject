@@ -1,0 +1,10 @@
+test_complete_chronological_data (test_project.ProjectTests) ... ok
+test_feature_calculation_matches_manual_history (test_project.ProjectTests) ... ok
+test_future_results_do_not_change_earlier_features (test_project.ProjectTests) ... ok
+test_paired_bootstrap_identity (test_project.ProjectTests) ... ok
+test_same_date_results_do_not_change_same_date_features (test_project.ProjectTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.080s
+
+OK

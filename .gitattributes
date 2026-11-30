@@ -1,0 +1,5 @@
+# Preserve original CSV bytes so the recorded SHA-256 hashes remain valid.
+data/raw/*.csv -text -whitespace
+*.pdf binary
+*.png binary
+*.joblib binary

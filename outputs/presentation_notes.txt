@@ -1,0 +1,37 @@
+CSC240 presentation speaking notes
+Milos Bisenic, Joe Droney, Honghan Xu
+Suggested length: 6-8 minutes
+
+1. Research question (45 seconds)
+We studied home advantage in the EPL and whether pregame information predicts a home win. Our main tests asked whether goal histories help, whether odds help, and whether a random forest is more accurate than simpler models. We predicted improvements from goals and odds and expected a forest to perform best.
+
+2. Data and predictors (60 seconds)
+Football-Data supplied eleven seasons, 2014-15 through 2024-25: 4,180 matches. Y is a home win versus a draw or away win. X contains home-minus-away differences in prior-five-match points, goals scored, goals conceded, shots on target, and rest. We compare feature sets with and without goals and with odds added. Current-match scores never predict the current match.
+
+3. Evaluation design (60 seconds)
+Four expanding validation folds end in 2020-21 through 2023-24. The same preprocessing and splits apply to all models. We refit on 3,800 earlier matches and test on 380 matches in 2024-25. Fitted models remain fixed while historical inputs update after completed dates. Tests verify that changing current or future results cannot affect earlier predictors.
+
+4. Seasonal patterns (60 seconds)
+Show figures/season_patterns.png. Home teams won 44.57% of matches overall, drew 23.42%, and lost 32.01%. In 2020-21, home wins fell to 144 while away wins reached 153. The mean home scoring margin was only 0.011 goals. Whole pandemic-season comparisons cannot establish a causal crowd effect.
+
+5. Prediction results (90 seconds)
+Show figures/model_accuracy.png. The baseline always predicts no home win and achieves 59.21% accuracy. With history and odds, logistic regression achieved 68.42%, forests 67.89%, and trees 67.11%. Validation had selected the tree before we viewed final-test outcomes. Logistic regression's test lead is small; paired intervals do not establish a clear ordering among the odds-enhanced models. The odds-only benchmark also reached 67.11%.
+
+6. Hypotheses (90 seconds)
+H1 was inconclusive: goal histories changed accuracy by -0.79 points for logistic regression, +2.37 for trees and +1.05 for forests; all intervals included zero.
+H2 was supported on this test season: odds added 7.89 points for logistic regression and trees, and 6.05 for forests. All approximate paired intervals were above zero.
+H3 was not supported: the forest did not outperform logistic regression, and its small lead over the tree was uncertain.
+Show figures/feature_importance.png if time permits. The selected shallow tree relied heavily on home-win market probability. Importance is exploratory and correlated predictors complicate interpretation.
+
+7. Limitations and conclusion (45 seconds)
+We used one final test season, short form windows, and no injuries or player-level data. Draws and away wins share one class. Bootstrap intervals are approximate and do not include model retraining uncertainty. Odds were the clearest useful addition; more complex models did not automatically perform better. Future work should evaluate a fresh season and assess calibration without retuning on this test season.
+
+Questions to prepare for
+- Why can the baseline get 59% while home advantage exists? Because draws and away wins are combined into one negative class.
+- Why use goals if Y is win/loss? Goals from earlier matches can describe attack and defense more richly; the current score is used only as an outcome or for later histories.
+- What is permutation importance? Shuffle one predictor in validation data and measure how much accuracy falls. It describes model dependence, not causality.
+- What does an interval spanning zero mean? These data do not clearly distinguish a positive gain from no gain under the approximate bootstrap assumptions.
+- Why keep models fixed? It tests generalization to a future season. Inputs still update using completed games.
+- Did we show a betting strategy is profitable? No. Classification accuracy does not account for betting returns, prices or costs.
+
+Sources: Football-Data field guide and historical EPL files; Pollard (2008), doi:10.2174/1875399X00801010012; Wunderlich et al. (2021), doi:10.1371/journal.pone.0248590. Full citations appear in final_report.pdf.

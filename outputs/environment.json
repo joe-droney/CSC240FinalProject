@@ -1,0 +1,9 @@
+{
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "pandas": "2.3.3",
+  "numpy": "2.0.2",
+  "scikit_learn": "1.6.1",
+  "matplotlib": "3.9.4",
+  "reportlab": "4.4.5"
+}

@@ -1,0 +1,71 @@
+{
+  "checked_utc": "2026-11-30T21:29:41.115099+00:00",
+  "files": [
+    {
+      "season": 2014,
+      "url": "https://www.football-data.co.uk/mmz4281/1415/E0.csv",
+      "file": "data/raw/E0_1415.csv",
+      "sha256": "76b7858051ff6b17f46f49f26fdc70c1f29537270492606f5cc63d67fad5d149"
+    },
+    {
+      "season": 2015,
+      "url": "https://www.football-data.co.uk/mmz4281/1516/E0.csv",
+      "file": "data/raw/E0_1516.csv",
+      "sha256": "bd3502a18c38a1597fd9af62e2366b4015006d3528dd4d18b311bd6237bbc085"
+    },
+    {
+      "season": 2016,
+      "url": "https://www.football-data.co.uk/mmz4281/1617/E0.csv",
+      "file": "data/raw/E0_1617.csv",
+      "sha256": "9625a7652b5f98fbd3e2e4d378c851fc246693f3343e34a72428d5b6e864d3e0"
+    },
+    {
+      "season": 2017,
+      "url": "https://www.football-data.co.uk/mmz4281/1718/E0.csv",
+      "file": "data/raw/E0_1718.csv",
+      "sha256": "4f3389365ef3f7ac966764ed8ba67cf3b79f5aebed18dd224099c4b2c98bc67b"
+    },
+    {
+      "season": 2018,
+      "url": "https://www.football-data.co.uk/mmz4281/1819/E0.csv",
+      "file": "data/raw/E0_1819.csv",
+      "sha256": "7c096b3c2ecd54c6993d22eeea73450c2bde11e3457238b226b8f43c62dfc35e"
+    },
+    {
+      "season": 2019,
+      "url": "https://www.football-data.co.uk/mmz4281/1920/E0.csv",
+      "file": "data/raw/E0_1920.csv",
+      "sha256": "100037618b94f94057400bb02bf6bac4ef74ddaa58cde4b38370839c39caee61"
+    },
+    {
+      "season": 2020,
+      "url": "https://www.football-data.co.uk/mmz4281/2021/E0.csv",
+      "file": "data/raw/E0_2021.csv",
+      "sha256": "5afe63f69401457b8354eaacee24f9a3e520b3c3af6329564a9783e20d789c62"
+    },
+    {
+      "season": 2021,
+      "url": "https://www.football-data.co.uk/mmz4281/2122/E0.csv",
+      "file": "data/raw/E0_2122.csv",
+      "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703"
+    },
+    {
+      "season": 2022,
+      "url": "https://www.football-data.co.uk/mmz4281/2223/E0.csv",
+      "file": "data/raw/E0_2223.csv",
+      "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380"
+    },
+    {
+      "season": 2023,
+      "url": "https://www.football-data.co.uk/mmz4281/2324/E0.csv",
+      "file": "data/raw/E0_2324.csv",
+      "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3"
+    },
+    {
+      "season": 2024,
+      "url": "https://www.football-data.co.uk/mmz4281/2425/E0.csv",
+      "file": "data/raw/E0_2425.csv",
+      "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4"
+    }
+  ]
+}

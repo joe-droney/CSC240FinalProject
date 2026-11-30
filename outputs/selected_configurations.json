@@ -1,0 +1,80 @@
+{
+  "logistic__no_goals": {
+    "model": "logistic",
+    "features": "no_goals",
+    "params": {
+      "model__C": 1
+    },
+    "validation_accuracy": 0.6394736842105263
+  },
+  "tree__no_goals": {
+    "model": "tree",
+    "features": "no_goals",
+    "params": {
+      "model__max_depth": 2,
+      "model__min_samples_leaf": 10
+    },
+    "validation_accuracy": 0.6230263157894738
+  },
+  "forest__no_goals": {
+    "model": "forest",
+    "features": "no_goals",
+    "params": {
+      "model__max_depth": 4,
+      "model__min_samples_leaf": 10
+    },
+    "validation_accuracy": 0.631578947368421
+  },
+  "logistic__history": {
+    "model": "logistic",
+    "features": "history",
+    "params": {
+      "model__C": 0.1
+    },
+    "validation_accuracy": 0.6407894736842106
+  },
+  "tree__history": {
+    "model": "tree",
+    "features": "history",
+    "params": {
+      "model__max_depth": 4,
+      "model__min_samples_leaf": 30
+    },
+    "validation_accuracy": 0.6322368421052631
+  },
+  "forest__history": {
+    "model": "forest",
+    "features": "history",
+    "params": {
+      "model__max_depth": 4,
+      "model__min_samples_leaf": 30
+    },
+    "validation_accuracy": 0.6348684210526316
+  },
+  "logistic__history_odds": {
+    "model": "logistic",
+    "features": "history_odds",
+    "params": {
+      "model__C": 1
+    },
+    "validation_accuracy": 0.6947368421052632
+  },
+  "tree__history_odds": {
+    "model": "tree",
+    "features": "history_odds",
+    "params": {
+      "model__max_depth": 2,
+      "model__min_samples_leaf": 10
+    },
+    "validation_accuracy": 0.6967105263157896
+  },
+  "forest__history_odds": {
+    "model": "forest",
+    "features": "history_odds",
+    "params": {
+      "model__max_depth": 4,
+      "model__min_samples_leaf": 30
+    },
+    "validation_accuracy": 0.6907894736842105
+  }
+}

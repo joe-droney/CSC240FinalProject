@@ -1,0 +1,15 @@
+{
+  "seed": 240,
+  "training_matches": 3800,
+  "test_matches": 380,
+  "validation_selected_configuration": "tree__history_odds",
+  "best_test_configuration": "logistic__history_odds",
+  "majority_class": 0,
+  "bootstrap_repetitions": 4000,
+  "validation_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ]
+}

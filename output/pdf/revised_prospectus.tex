@@ -1,0 +1,36 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Predicting Home Wins and Investigating Home Advantage in the English Premier League}
+\author{\IEEEauthorblockN{Milos Bisenic, Joe Droney, Honghan Xu}\IEEEauthorblockA{CSC240 Final Project}}
+\maketitle
+\section*{I. INTRODUCTION}
+We will investigate home advantage in the English Premier League (EPL) and predict home wins using information available before kickoff. Beyond counting wins, we will examine seasonal differences in home scoring margins and compare logistic regression, decision trees, and random forests. We expect recent goal performance to improve prediction beyond recent results alone, betting odds to add predictive value, and random forests to achieve the highest accuracy.
+
+\section*{II. DATA}
+Football-Data provides historical EPL CSV files for 2014-15 through 2024-25 [1]. These eleven complete seasons should contain 4,180 matches, subject to verification. We will retain date, team names, full-time goals and result, shots, shots on target, and Bet365 home/draw/away odds; field definitions appear in [2]. Each observation is one match. The response Y is 1 for a home win and 0 for a draw or away win. Final scores also provide a descriptive outcome: home goals minus away goals. Current-match scores and statistics will never predict that same match.
+
+\section*{III. LITERATURE REVIEW}
+Pollard [3] reviews crowd support, travel, venue familiarity, and referee behavior as possible explanations for home advantage, while emphasizing the difficulty of separating them. Wunderlich et al. [4] analyzed 36,882 professional matches with spectators and 1,006 without spectators across ten leagues. Without spectators, home-team dominance declined in shots (p < .001) and shots on target (p < .01), but the decline in home advantage itself was not statistically significant. This distinction motivates examining scoring margins as well as win rates and treating pandemic comparisons as descriptive associations, not estimates of a crowd effect.
+
+\section*{IV. METHODS}
+We will check dates, duplicate matches, missing values, and season counts. The predictor matrix X will contain home-minus-away differences in average points, goals scored, goals conceded, and shots on target over each team's previous five league matches, plus the difference in days since their previous league match. Only strictly earlier dates will enter histories. Available histories may cross season boundaries; missing histories will use training-set median imputation and missingness indicators. A second feature set will add pre-closing odds, converted to probabilities by dividing each reciprocal odd by the sum of all three reciprocals [2].
+We will tune all three classifiers using expanding training windows and subsequent-season validation within 2014-15 through 2023-24. Imputation and scaling will be fitted within each training fold. We will then refit each selected configuration on those ten seasons and evaluate once on 2024-25. Fitted coefficients and tree structures will stay fixed during testing to evaluate future-season generalization without adapting to test labels; historical features will update after completed matches.
+The training-majority baseline always predicts whichever binary class is most common in the training data. Accuracy is the primary metric; F1, ROC AUC, and confusion matrices provide context. Predictions use a 0.5 probability threshold. We will report paired accuracy differences and approximate 95\% bootstrap intervals by resampling calendar weeks, keeping nearby games together. Held-out permutation importance measures the decrease in validation accuracy after shuffling one predictor; correlated predictors may share importance. Rankings will use validation data, leaving the final test untouched until evaluation.
+
+\section*{V. HYPOTHESES AND GOALS}
+H1: Adding prior goals scored and conceded will increase accuracy relative to an otherwise identical model without goal-history features. H2: Adding odds will improve accuracy over match-history features alone. H3: Random forests will outperform logistic regression and a single decision tree. Each comparison will use identical chronological splits and paired predictions, so gains reflect added information or model choice. We will also summarize seasonal home-win rates and mean home scoring margins. As an optional extension, we expect lower mean margins in 2019-20 and 2020-21, defined here as pandemic-affected seasons because they contained spectator restrictions. Whole-season comparisons will not isolate closed-door matches or establish causation.
+
+\section*{VI. EXPECTATIONS AND RESULTS}
+We expect goal histories to capture attacking and defensive strength beyond win/loss records, and forests to capture interactions between form and rest. The model with the highest final-test accuracy will be the best performer for this task; uncertainty intervals will indicate whether its advantage is clear. Results may contradict our expectations. Deliverables will include cleaned data, reproducible code, seasonal plots, model comparisons, and a discussion of limitations. No empirical results are claimed yet.
+
+\section*{VII. TIMELINE}
+Week 1: Clean data and summarize outcomes (data lead). Week 2: Build features and tune models chronologically (modeling lead). Week 3: Complete final evaluation and importance analysis (evaluation lead). Week 4: Prepare the report, figures, and presentation (all members). Lead roles will be assigned within the team.
+
+\section*{REFERENCES}
+[1] Football-Data, "England football results and betting odds." https://www.football-data.co.uk/englandm.php (accessed Nov. 30, 2026).
+[2] Football-Data, "Notes for football data." https://www.football-data.co.uk/notes.txt (accessed Nov. 30, 2026).
+[3] R. Pollard, "Home advantage in football: A current review of an unsolved puzzle," The Open Sports Sciences Journal, vol. 1, pp. 12-14, 2008. doi: 10.2174/1875399X00801010012.
+[4] F. Wunderlich, M. Weigelt, R. Rein, and D. Memmert, "How does spectator presence affect football? Home advantage remains in European top-class football matches played without spectators during the COVID-19 pandemic," PLOS ONE, vol. 16, e0248590, 2021. doi: 10.1371/journal.pone.0248590.
+
+\end{document}
