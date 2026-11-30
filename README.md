@@ -4,41 +4,26 @@ Milos Bisenic, Joe Droney, Honghan Xu
 
 This project implements the revised prospectus in `output/pdf/revised_prospectus.pdf`. It uses eleven EPL seasons (2014-15 through 2024-25), with 2024-25 held out from model selection.
 
-## Start here with your group
+## Get started
 
-`analysis.ipynb` is the current complete analysis. It includes the original classifiers plus clustering, five research articles, probability diagnostics, error analysis, and an exploratory histogram gradient boosting extension. All outputs are saved in the notebook, so GitHub can display the results without running Python.
-
-Clone this repository, open its folder in VS Code, and create your own environment:
+Clone the repository:
 
 ```sh
 git clone https://github.com/joe-droney/CSC240FinalProject.git
 cd CSC240FinalProject
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
 ```
 
-On Windows, activate with `.venv\Scripts\Activate.ps1` instead. Install the Microsoft Python and Jupyter extensions in VS Code, open `analysis.ipynb`, and select this folder's `.venv` as the kernel. Run cells from top to bottom. The included `data/raw` files avoid downloads; missing CSVs are downloaded by the notebook.
+Open the cloned folder in VS Code, then open **`analysis.ipynb`**. The notebook includes the full analysis, explanations, tables, and figures. Its results are already saved, so you can read everything without rerunning it.
 
-Each teammate should use their own `.venv`; it is excluded from Git. Coordinate notebook edits so one person edits it at a time. Pull before starting, and commit and push finished changes before another person begins editing.
+To rerun the analysis, select your existing Python kernel and choose **Run All**. The required packages are listed in `requirements.txt`. The data files are included in `data/raw`, and the notebook downloads any missing files automatically.
 
-The scripts under `src/` and files under `outputs/` reproduce the **earlier baseline analysis**. The report and presentation notes are earlier drafts and do not yet include all notebook additions. Use the notebook as the current source of results. The revised prospectus is in `output/pdf/`.
+## Working together
 
-## Run the earlier script-based analysis
+Use `analysis.ipynb` as the current source of results. It includes classification, clustering, five research articles, probability diagnostics, error analysis, and the exploratory boosting benchmark.
 
-Python 3.9 was used for the recorded run. From this folder:
+Pull the latest changes before editing. Coordinate notebook edits so one person works on it at a time, then commit and push finished changes before the next person starts.
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python src/download.py
-python -m unittest discover -s tests -v
-python src/project.py
-python src/report.py
-```
-
-Existing downloaded files are reused. The analysis itself runs offline. Downloads require an internet connection. Do not edit files inside `.venv/bin`; they are environment tools, not project source.
+The scripts in `src/` and results in `outputs/` cover the earlier baseline analysis. The report and presentation notes are earlier drafts that do not yet include all notebook additions. The revised prospectus is in `output/pdf/`.
 
 ## Start reading
 
